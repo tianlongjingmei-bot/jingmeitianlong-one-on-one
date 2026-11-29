@@ -1254,6 +1254,36 @@
         <article class="group relative w-[240px] sm:w-[260px] flex-shrink-0 rounded-[1.8rem] bg-gradient-to-b ${item.theme} border-2 ${item.border} shadow-polaroid hover:-translate-y-2 hover:scale-[1.03] transition-all duration-300 flex flex-col">
           <div class="washi-tape ${idx % 3 === 0 ? '' : idx % 3 === 1 ? 'washi-tape-blue' : 'washi-tape-pink'}"></div>
           <img
+            src="${item.posterImg}"
+            alt="狂賀 ${item.school} ${item.name} 錄取 ${item.uni} ${item.dept}"
+            loading="lazy"
+            class="w-full aspect-[3/4] object-cover rounded-[1.65rem]"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden p-5 aspect-[3/4] flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-cute font-black ${item.accent}">${item.badge}</span>
+              <span class="text-xs font-bold text-charcoal-muted">${item.school}</span>
+            </div>
+            <div class="text-center my-auto space-y-2">
+              <div class="font-cute text-3xl font-black text-terracotta">狂賀</div>
+              <div class="font-cute text-2xl font-black text-charcoal">${item.name}</div>
+              <div class="text-xs font-bold text-charcoal-muted">錄取</div>
+              <div class="font-cute text-xl font-black text-terracotta-dark">${item.uni}</div>
+              <div class="text-sm font-bold text-charcoal">${item.dept}</div>
+            </div>
+            <div class="text-center text-[11px] font-bold text-charcoal/50 pt-2 border-t border-dashed border-charcoal/15">
+              楊碩數學 × 琦遇英文 的驕傲
+            </div>
+          </div>
+        </article>
+      `;
+
+      const singleSetHTML = honorList.map((item, idx) => renderHonorCard(item, idx)).join('');
+      // 10 張一組複製兩組共 20 張，寬螢幕下無縫銜接、永不出現空白
+      marqueeTrack.innerHTML = singleSetHTML + singleSetHTML;
+    }
+
     // ==================== 3. 每週時事・天龍報報專欄（免分類、免日期・直接顯示 PDF 第 1 頁預覽圖！） ====================
     // 每週更新只要把 PDF 拖進 GitHub，再在這裡最上方複製新增一組即可
     const newsPdfList = [
