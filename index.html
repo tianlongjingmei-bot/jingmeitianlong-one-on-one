@@ -44,6 +44,8 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- PDF.js CDN：用於直接繪製天龍報報 PDF 第 1 頁預覽封面 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -214,6 +216,7 @@
 
         <!-- 桌面版導覽連結 -->
         <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-charcoal-muted">
+          <a href="#features" class="hover:text-terracotta transition-colors">六大特色</a>
           <a href="#no-contract" class="hover:text-terracotta transition-colors">完全不綁約</a>
           <a href="#comparison" class="hover:text-terracotta transition-colors">6 大差別</a>
           <a href="#courses" class="hover:text-terracotta transition-colors">客製課程</a>
@@ -243,11 +246,11 @@
     <!-- 手機版下拉選單 -->
     <div id="mobile-menu" class="hidden lg:hidden bg-paper border-t-2 border-charcoal/10 px-4 py-4 space-y-2 shadow-xl">
       <div class="grid grid-cols-2 gap-2 text-sm font-bold">
+        <a href="#features" class="mobile-link px-3 py-2.5 rounded-2xl bg-white border border-charcoal/10 text-center">六大特色</a>
         <a href="#no-contract" class="mobile-link px-3 py-2.5 rounded-2xl bg-white border border-charcoal/10 text-center">完全不綁約</a>
         <a href="#comparison" class="mobile-link px-3 py-2.5 rounded-2xl bg-white border border-charcoal/10 text-center">6 大差別</a>
         <a href="#courses" class="mobile-link px-3 py-2.5 rounded-2xl bg-white border border-charcoal/10 text-center">客製課程</a>
         <a href="#teachers" class="mobile-link px-3 py-2.5 rounded-2xl bg-white border border-charcoal/10 text-center">專業師資</a>
-        <a href="#environment" class="mobile-link px-3 py-2.5 rounded-2xl bg-white border border-charcoal/10 text-center">教室環境</a>
         <a href="#honors" class="mobile-link px-3 py-2.5 rounded-2xl bg-white border border-charcoal/10 text-center">榮譽榜單</a>
       </div>
       <a href="#news" class="mobile-link block w-full py-2.5 rounded-2xl bg-mustard-soft border border-mustard text-center font-bold text-sm text-charcoal">每週時事・天龍報報專欄</a>
@@ -337,6 +340,79 @@
           <a href="#comparison" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white hover:bg-mustard-soft text-charcoal border-2 border-charcoal/20 font-cute font-black text-base sm:text-lg shadow-tactile hover:-translate-y-0.5 transition-all">
             看看我們哪裡不一樣 ↓
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2.5 景美天龍一對一「六大特色」 ==================== -->
+    <section id="features" class="bg-paper pt-14 pb-8 sm:pt-20 sm:pb-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <h2 class="font-cute text-3xl sm:text-5xl font-black text-charcoal mb-3">
+            為什麼家長都選景美天龍一對一？
+          </h2>
+          <p class="text-sm sm:text-base text-charcoal-muted">
+            六大核心優勢，讓每一分學費與時間都轉化為看得見的段考進步。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 特色 1 -->
+          <div class="bg-white rounded-[1.8rem] p-6 border-2 border-terracotta-border shadow-polaroid hover:-translate-y-1.5 transition-transform">
+            <div class="w-12 h-12 rounded-2xl bg-terracotta-soft text-terracotta flex items-center justify-center text-2xl mb-4">🎯</div>
+            <h3 class="font-cute text-xl font-black text-charcoal mb-2">100% 獨立一對一</h3>
+            <p class="text-sm text-charcoal-muted leading-relaxed">
+              拒絕坊間名為個別指導、實為 1 對 3 輪流顧的模式。整堂課老師全程專注於單一學生，有問題即時解答。
+            </p>
+          </div>
+
+          <!-- 特色 2（高亮不綁約） -->
+          <div class="bg-mustard-soft/75 rounded-[1.8rem] p-6 border-2 border-mustard shadow-polaroid hover:-translate-y-1.5 transition-transform">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-mustard text-charcoal flex items-center justify-center text-2xl">🔓</div>
+              <span class="px-3 py-1 rounded-full bg-terracotta text-white font-cute font-black text-[11px]">家長最安心</span>
+            </div>
+            <h3 class="font-cute text-xl font-black text-terracotta-dark mb-2">完全不綁約・彈性排課</h3>
+            <p class="text-sm text-charcoal/80 leading-relaxed">
+              不強迫買斷大量堂數，無論是短期段考急救或長期弱科打底，都能依孩子實際需求彈性安排。
+            </p>
+          </div>
+
+          <!-- 特色 3 -->
+          <div class="bg-white rounded-[1.8rem] p-6 border-2 border-slateblue-border shadow-polaroid hover:-translate-y-1.5 transition-transform">
+            <div class="w-12 h-12 rounded-2xl bg-slateblue-soft text-slateblue flex items-center justify-center text-2xl mb-4">👨‍🏫</div>
+            <h3 class="font-cute text-xl font-black text-charcoal mb-2">專業上台名師親授</h3>
+            <p class="text-sm text-charcoal-muted leading-relaxed">
+              絕非流動率高的兼職大學生，由景美天龍四大專業上台教學團隊親自指導，精準掌握國高中命題趨勢。
+            </p>
+          </div>
+
+          <!-- 特色 4 -->
+          <div class="bg-white rounded-[1.8rem] p-6 border-2 border-coralpink-border shadow-polaroid hover:-translate-y-1.5 transition-transform">
+            <div class="w-12 h-12 rounded-2xl bg-coralpink-soft text-coralpink flex items-center justify-center text-2xl mb-4">📘</div>
+            <h3 class="font-cute text-xl font-black text-charcoal mb-2">獨家自編精準教材</h3>
+            <p class="text-sm text-charcoal-muted leading-relaxed">
+              學霸對決、狂練百題與考前猜題，針對孩子弱點精準配對教材，不拿市售參考書隨意硬套。
+            </p>
+          </div>
+
+          <!-- 特色 5 -->
+          <div class="bg-white rounded-[1.8rem] p-6 border-2 border-mint-border shadow-polaroid hover:-translate-y-1.5 transition-transform">
+            <div class="w-12 h-12 rounded-2xl bg-mint-soft text-mint flex items-center justify-center text-2xl mb-4">💬</div>
+            <h3 class="font-cute text-xl font-black text-charcoal mb-2">定期回饋・親師同步</h3>
+            <p class="text-sm text-charcoal-muted leading-relaxed">
+              不只關注考試成績，也重視學生的學習態度與課堂表現，透過定期回饋與家長保持溝通，適時調整教學方向。
+            </p>
+          </div>
+
+          <!-- 特色 6 -->
+          <div class="bg-white rounded-[1.8rem] p-6 border-2 border-mustard-border shadow-polaroid hover:-translate-y-1.5 transition-transform">
+            <div class="w-12 h-12 rounded-2xl bg-mustard-soft text-charcoal flex items-center justify-center text-2xl mb-4">🏫</div>
+            <h3 class="font-cute text-xl font-black text-charcoal mb-2">安靜單純學習空間</h3>
+            <p class="text-sm text-charcoal-muted leading-relaxed">
+              提供安靜單純的學習空間，設有自習教室與補課專區，並定期安排環境清潔維護，讓學生能安心學習。
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -1000,7 +1076,6 @@
       <!-- 彈窗頂部工具列 -->
       <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 bg-white border-b-2 border-charcoal/10">
         <div class="min-w-0">
-          <div id="pdf-modal-date" class="text-xs font-bold text-terracotta"></div>
           <h3 id="pdf-modal-title" class="font-cute text-lg sm:text-xl font-black text-charcoal truncate"></h3>
         </div>
         <div class="flex items-center gap-2">
@@ -1179,55 +1254,22 @@
         <article class="group relative w-[240px] sm:w-[260px] flex-shrink-0 rounded-[1.8rem] bg-gradient-to-b ${item.theme} border-2 ${item.border} shadow-polaroid hover:-translate-y-2 hover:scale-[1.03] transition-all duration-300 flex flex-col">
           <div class="washi-tape ${idx % 3 === 0 ? '' : idx % 3 === 1 ? 'washi-tape-blue' : 'washi-tape-pink'}"></div>
           <img
-            src="${item.posterImg}"
-            alt="狂賀 ${item.school} ${item.name} 錄取 ${item.uni} ${item.dept}"
-            loading="lazy"
-            class="w-full aspect-[3/4] object-cover rounded-[1.65rem]"
-            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-          />
-          <div class="hidden p-5 aspect-[3/4] flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-cute font-black ${item.accent}">${item.badge}</span>
-              <span class="text-xs font-bold text-charcoal-muted">${item.school}</span>
-            </div>
-            <div class="text-center my-auto space-y-2">
-              <div class="font-cute text-3xl font-black text-terracotta">狂賀</div>
-              <div class="font-cute text-2xl font-black text-charcoal">${item.name}</div>
-              <div class="text-xs font-bold text-charcoal-muted">錄取</div>
-              <div class="font-cute text-xl font-black text-terracotta-dark">${item.uni}</div>
-              <div class="text-sm font-bold text-charcoal">${item.dept}</div>
-            </div>
-            <div class="text-center text-[11px] font-bold text-charcoal/50 pt-2 border-t border-dashed border-charcoal/15">
-              楊碩數學 × 琦遇英文 的驕傲
-            </div>
-          </div>
-        </article>
-      `;
-
-      const singleSetHTML = honorList.map((item, idx) => renderHonorCard(item, idx)).join('');
-      marqueeTrack.innerHTML = singleSetHTML + singleSetHTML;
-    }
-
-    // ==================== 3. 每週時事・天龍報報專欄（免分類・直接放 2 頁 PDF 檔名即可！） ====================
+    // ==================== 3. 每週時事・天龍報報專欄（免分類、免日期・直接顯示 PDF 第 1 頁預覽圖！） ====================
     // 每週更新只要把 PDF 拖進 GitHub，再在這裡最上方複製新增一組即可
     const newsPdfList = [
       {
-        date: '2026 / 11 / 30',
         title: '天龍報報1151130',
         pdfFile: '天龍報報1151130.pdf'
       },
       {
-        date: '2026 / 11 / 22',
         title: '天龍報報1151122',
         pdfFile: '天龍報報1151122.pdf'
       },
       {
-        date: '2026 / 11 / 14',
         title: '天龍報報1151114',
         pdfFile: '天龍報報1151114.pdf'
       },
       {
-        date: '2026 / 10 / 25',
         title: '天龍報報1151025',
         pdfFile: '天龍報報1151025.pdf'
       }
@@ -1241,35 +1283,70 @@
         'border-mint-border hover:border-mint',
         'border-coralpink-border hover:border-coralpink'
       ];
-      const badgeStyles = [
-        'bg-terracotta-soft text-terracotta',
-        'bg-slateblue-soft text-slateblue',
-        'bg-mint-soft text-mint',
-        'bg-coralpink-soft text-coralpink'
-      ];
 
       newsSlider.innerHTML = newsPdfList.map((item, idx) => `
-        <article onclick="openPdfModal(${idx})" class="group cursor-pointer snap-start flex-shrink-0 w-[270px] sm:w-[300px] bg-white rounded-[1.8rem] p-5 border-2 ${accentBorders[idx % accentBorders.length]} shadow-sm hover:-translate-y-1.5 hover:shadow-polaroid transition-all flex flex-col justify-between">
-          <div>
-            <!-- 期刊雙頁 PDF 視覺封面 -->
-            <div class="relative rounded-2xl bg-paper border-2 border-dashed border-charcoal/15 p-5 mb-4 flex flex-col items-center justify-center text-center overflow-hidden group-hover:bg-mustard-soft/50 transition-colors">
-              <div class="flex items-center justify-center gap-1.5 mb-2">
-                <span class="w-10 h-12 rounded-lg bg-white border-2 border-charcoal/20 shadow-sm flex items-center justify-center text-xs font-cute font-black text-terracotta -rotate-6 group-hover:-rotate-12 transition-transform">P.1</span>
-                <span class="w-10 h-12 rounded-lg bg-white border-2 border-charcoal/20 shadow-sm flex items-center justify-center text-xs font-cute font-black text-slateblue rotate-6 group-hover:rotate-12 transition-transform">P.2</span>
-              </div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-cute font-black ${badgeStyles[idx % badgeStyles.length]}">完整 2 頁 PDF</span>
+        <article onclick="openPdfModal(${idx})" class="group cursor-pointer snap-start flex-shrink-0 w-[260px] sm:w-[285px] bg-white rounded-[1.8rem] p-4 border-2 ${accentBorders[idx % accentBorders.length]} shadow-sm hover:-translate-y-1.5 hover:shadow-polaroid transition-all flex flex-col justify-between">
+          <!-- PDF 第 1 頁真實預覽區（A4 比例） -->
+          <div class="relative aspect-[210/297] w-full rounded-2xl bg-paper border border-charcoal/10 overflow-hidden mb-3.5 flex items-center justify-center">
+            <canvas id="pdf-thumb-${idx}" class="w-full h-full object-cover hidden"></canvas>
+            <!-- 載入中／找不到檔案時的優雅備援畫面 -->
+            <div id="pdf-fallback-${idx}" class="flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-3xl mb-2">📄</span>
+              <span class="text-xs font-cute font-bold text-charcoal-muted">載入 PDF 預覽中...</span>
+              <span class="text-[11px] text-charcoal/45 mt-1 break-all">${item.pdfFile}</span>
             </div>
-
-            <div class="text-xs font-bold text-charcoal/50 mb-1">${item.date}</div>
-            <h3 class="font-cute text-lg font-black text-charcoal leading-snug mb-3">${item.title}</h3>
+            <!-- 右下角懸停放大標籤 -->
+            <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-charcoal/80 text-white text-[11px] font-cute font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+              點我看完整 2 頁
+            </span>
           </div>
 
-          <div class="pt-3 border-t border-dashed border-charcoal/15 flex items-center justify-between text-xs sm:text-sm font-cute font-black text-terracotta">
-            <span>點擊開啟閱讀</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          <div>
+            <h3 class="font-cute text-lg font-black text-charcoal leading-snug mb-2.5 truncate">${item.title}</h3>
+            <div class="pt-2.5 border-t border-dashed border-charcoal/15 flex items-center justify-between text-xs sm:text-sm font-cute font-black text-terracotta">
+              <span>點擊開啟閱讀</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
           </div>
         </article>
       `).join('');
+
+      // 使用 PDF.js 自動把每份 PDF 的第 1 頁繪製到卡片預覽框中
+      async function renderPdfThumbnails() {
+        if (typeof pdfjsLib === 'undefined') return;
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        for (let idx = 0; idx < newsPdfList.length; idx++) {
+          const item = newsPdfList[idx];
+          const canvas = document.getElementById(`pdf-thumb-${idx}`);
+          const fallback = document.getElementById(`pdf-fallback-${idx}`);
+          if (!canvas) continue;
+
+          try {
+            const loadingTask = pdfjsLib.getDocument(encodeURI(item.pdfFile));
+            const pdf = await loadingTask.promise;
+            const page = await pdf.getPage(1);
+            const viewport = page.getViewport({ scale: 1.2 });
+            const ctx = canvas.getContext('2d');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            canvas.classList.remove('hidden');
+            if (fallback) fallback.classList.add('hidden');
+          } catch (err) {
+            if (fallback) {
+              fallback.innerHTML = `
+                <span class="text-3xl mb-2">📰</span>
+                <span class="text-xs font-cute font-black text-terracotta">點擊閱讀 2 頁 PDF</span>
+                <span class="text-[11px] text-charcoal/45 mt-1 break-all">${item.pdfFile}</span>
+              `;
+            }
+          }
+        }
+      }
+
+      renderPdfThumbnails();
     }
 
     const newsPrev = document.getElementById('news-prev');
@@ -1281,7 +1358,6 @@
 
     // ==================== 4. PDF 專屬閱讀彈窗控制 ====================
     const pdfModal = document.getElementById('pdf-modal');
-    const pdfModalDate = document.getElementById('pdf-modal-date');
     const pdfModalTitle = document.getElementById('pdf-modal-title');
     const pdfIframe = document.getElementById('pdf-iframe');
     const pdfOpenNew = document.getElementById('pdf-open-new');
@@ -1291,7 +1367,6 @@
       const item = newsPdfList[idx];
       if (!item || !pdfModal) return;
       const safeUrl = encodeURI(item.pdfFile);
-      pdfModalDate.textContent = `${item.date} ・ 共 2 頁 PDF`;
       pdfModalTitle.textContent = item.title;
       pdfIframe.src = `${safeUrl}#view=FitH`;
       pdfOpenNew.href = safeUrl;
