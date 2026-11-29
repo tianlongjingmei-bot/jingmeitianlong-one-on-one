@@ -1,0 +1,244 @@
+<!-- ... existing code ... -->
+  <meta property="og:title" content="景美天龍一對一教學專區｜100% 真一對一・完全不綁約" />
+  <meta property="og:description" content="把每一分鐘，都花在真正能提分的地方！專業上台名師親授、獨家自編講義、完全不綁約，歡迎加入 LINE 諮詢。" />
+  <!-- 社群分享預覽封面圖（已直接套用橫式實拍圖） -->
+  <meta property="og:image" content="多元講座.jpg" />
+  <!-- 瀏覽器分頁小圖示 (Inline SVG Favicon，免額外檔案) -->
+<!-- ... existing code ... -->
+    .marquee-track {
+      display: flex;
+      gap: 1.5rem;
+      width: max-content;
+      animation: marqueeScroll 80s linear infinite;
+      will-change: transform;
+    }
+<!-- ... existing code ... -->
+      <div class="flex items-center justify-between h-20">
+        <!-- 品牌 Logo（已直接綁定同層根目錄的 天龍logo.jpg） -->
+        <a href="#top" class="flex items-center gap-2.5 group flex-shrink-0">
+          <!-- 真實 Logo 圖片區（加上圓角讓黑底紅字 Logo 在米白底色上更像精緻徽章） -->
+          <img
+            src="天龍logo.jpg"
+            alt="景美天龍 Logo"
+            class="h-11 sm:h-12 w-auto max-w-[160px] object-contain rounded-xl shadow-sm group-hover:scale-105 transition-transform"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+<!-- ... existing code ... -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+          <!-- 拍立得 1（已直接綁定 一對一.jpg） -->
+          <div class="relative bg-white p-3.5 pb-5 rounded-3xl border-2 border-charcoal/10 shadow-polaroid -rotate-1 hover:rotate-0 transition-transform">
+            <div class="washi-tape"></div>
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-slateblue-soft">
+              <img src="一對一.jpg" alt="安靜純淨的一對一教學區" loading="lazy" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden w-full h-full border-2 border-dashed border-slateblue-border rounded-2xl flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-3xl mb-2">🪑</span>
+                <span class="text-[11px] font-bold text-slateblue bg-white px-2.5 py-0.5 rounded-full mb-1">請放 一對一.jpg</span>
+                <p class="text-xs text-charcoal-muted">1對1 專屬授課桌椅與白板</p>
+              </div>
+            </div>
+            <h3 class="font-cute font-black text-base text-charcoal mt-3.5">安靜純淨的一對一教學區</h3>
+            <p class="text-xs text-charcoal-muted mt-1">國高中專屬空間，專注學習不受打擾。</p>
+          </div>
+
+          <!-- 拍立得 2（已直接綁定 自習教室.jpg） -->
+          <div class="relative bg-white p-3.5 pb-5 rounded-3xl border-2 border-charcoal/10 shadow-polaroid rotate-1 hover:rotate-0 transition-transform">
+            <div class="washi-tape washi-tape-mint"></div>
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-mint-soft">
+              <img src="自習教室.jpg" alt="舒適自習教室與補課區" loading="lazy" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden w-full h-full border-2 border-dashed border-mint-border rounded-2xl flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-3xl mb-2">📖</span>
+                <span class="text-[11px] font-bold text-mint bg-white px-2.5 py-0.5 rounded-full mb-1">請放 自習教室.jpg</span>
+                <p class="text-xs text-charcoal-muted">明亮自習座位與補課專區</p>
+              </div>
+            </div>
+            <h3 class="font-cute font-black text-base text-charcoal mt-3.5">舒適自習教室與補課區</h3>
+            <p class="text-xs text-charcoal-muted mt-1">課後直接留下複習，有問題馬上問！</p>
+          </div>
+
+          <!-- 拍立得 3（已直接綁定 歡樂吧.jpg） -->
+          <div class="relative bg-white p-3.5 pb-5 rounded-3xl border-2 border-charcoal/10 shadow-polaroid -rotate-1 hover:rotate-0 transition-transform">
+            <div class="washi-tape washi-tape-pink"></div>
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-coralpink-soft">
+              <img src="歡樂吧.jpg" alt="每日元氣歡樂吧" loading="lazy" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden w-full h-full border-2 border-dashed border-coralpink-border rounded-2xl flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-3xl mb-2">🍪</span>
+                <span class="text-[11px] font-bold text-coralpink bg-white px-2.5 py-0.5 rounded-full mb-1">請放 歡樂吧.jpg</span>
+                <p class="text-xs text-charcoal-muted">餅乾點心與飲品元氣補給站</p>
+              </div>
+            </div>
+            <h3 class="font-cute font-black text-base text-charcoal mt-3.5">每日元氣歡樂吧</h3>
+            <p class="text-xs text-charcoal-muted mt-1">放學先補充能量，上課更有精神！</p>
+          </div>
+
+          <!-- 拍立得 4（已直接綁定 多元講座.jpg） -->
+          <div class="relative bg-white p-3.5 pb-5 rounded-3xl border-2 border-charcoal/10 shadow-polaroid rotate-1 hover:rotate-0 transition-transform">
+            <div class="washi-tape washi-tape-terracotta"></div>
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-terracotta-soft">
+              <img src="多元講座.jpg" alt="多元講座與升學護航" loading="lazy" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden w-full h-full border-2 border-dashed border-terracotta-border rounded-2xl flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-3xl mb-2">🎓</span>
+                <span class="text-[11px] font-bold text-terracotta bg-white px-2.5 py-0.5 rounded-full mb-1">請放 多元講座.jpg</span>
+                <p class="text-xs text-charcoal-muted">升學講座與顧問諮詢實景</p>
+              </div>
+            </div>
+            <h3 class="font-cute font-black text-base text-charcoal mt-3.5">多元講座 ＆ 升學護航</h3>
+            <p class="text-xs text-charcoal-muted mt-1">高一選群、高二選系、高三選填。</p>
+          </div>
+        </div>
+<!-- ... existing code ... -->
+          <!-- 右欄：聯絡資訊卡片（僅保留指定地址，無表單） -->
+          <div class="lg:col-span-5 bg-mustard-soft rounded-[2rem] p-7 sm:p-9 border-2 border-mustard shadow-tactile-mustard space-y-6">
+            <div>
+              <h3 class="font-cute text-2xl font-black text-charcoal mb-3">景美天龍文理補習班</h3>
+              <p class="text-sm sm:text-base text-charcoal font-medium flex items-start gap-2">
+                <span class="text-lg">📍</span>
+                <span>臺北市文山區樟新里樟新街 9 號</span>
+              </p>
+            </div>
+            <!-- LINE 官方帳號卡片（已直接綁定同層根目錄的 line.jpg） -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-dashed border-linegreen/50 flex items-center gap-4">
+              <div class="w-20 h-20 rounded-2xl overflow-hidden bg-white p-1 flex-shrink-0 border border-mint-border">
+                <img src="line.jpg" alt="景美天龍官方 LINE QR Code" loading="lazy" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden w-full h-full flex flex-col items-center justify-center text-center p-2">
+                  <span class="text-xl">📱</span>
+                  <span class="text-[10px] font-bold text-mint mt-0.5">官方 LINE<br />QR Code</span>
+                </div>
+              </div>
+<!-- ... existing code ... -->
+    // ==================== 2. 學生優秀榜單動態畫廊（免資料夾，已直接綁定 10 張真實榜單原始檔名） ====================
+    const honorList = [
+      {
+        posterImg: '1795932230271.jpg',
+        badge: '1%',
+        school: '永平高中',
+        name: '蔡昱辰',
+        uni: '國立臺灣大學',
+        dept: '醫學檢驗暨生物科技學系',
+        theme: 'from-[#E0F2FE] via-white to-[#FEF3C7]',
+        accent: 'bg-slateblue text-white',
+        border: 'border-slateblue-border'
+      },
+      {
+        posterImg: '1795932230309.jpg',
+        badge: '5%',
+        school: '新店高中',
+        name: '許宇倫',
+        uni: '高雄醫學大學',
+        dept: '醫務管理暨醫療資訊學系',
+        theme: 'from-[#E0F2FE] via-white to-[#FFEDD5]',
+        accent: 'bg-terracotta text-white',
+        border: 'border-terracotta-border'
+      },
+      {
+        posterImg: '1795932243867.jpg',
+        badge: '狂賀',
+        school: '景美女中',
+        name: '丁若勻',
+        uni: '國立中正大學',
+        dept: '紫荊不分系學士學位學程',
+        theme: 'from-[#DCFCE7] via-white to-[#FEF9C3]',
+        accent: 'bg-mint text-white',
+        border: 'border-mint-border'
+      },
+      {
+        posterImg: '1795932230202.jpg',
+        badge: '5%',
+        school: '景美女中',
+        name: '劉奐甄',
+        uni: '國立中山大學',
+        dept: '政治經濟學系',
+        theme: 'from-[#E0F2FE] via-white to-[#FCE7F3]',
+        accent: 'bg-coralpink text-white',
+        border: 'border-coralpink-border'
+      },
+      {
+        posterImg: '1795932230333.jpg',
+        badge: '9%',
+        school: '永平高中',
+        name: '蔡博宇',
+        uni: '國立政治大學',
+        dept: '傳播學院大一大二不分系',
+        theme: 'from-[#E0F2FE] via-white to-[#FEF3C7]',
+        accent: 'bg-slateblue text-white',
+        border: 'border-slateblue-border'
+      },
+      {
+        posterImg: '1795932230360.jpg',
+        badge: '4%',
+        school: '景美女中',
+        name: '林妍樺',
+        uni: '臺北醫學大學',
+        dept: '保健營養學系',
+        theme: 'from-[#FFEDD5] via-white to-[#E0F2FE]',
+        accent: 'bg-terracotta text-white',
+        border: 'border-terracotta-border'
+      },
+      {
+        posterImg: '1795932230385.jpg',
+        badge: '1%',
+        school: '安康高中',
+        name: '柯協得',
+        uni: '國立政治大學',
+        dept: '傳播學院大一大二不分系',
+        theme: 'from-[#FEF3C7] via-white to-[#E0F2FE]',
+        accent: 'bg-mustard text-charcoal',
+        border: 'border-mustard-border'
+      },
+      {
+        posterImg: '1795932230409.jpg',
+        badge: '狂賀',
+        school: '大安高工',
+        name: '陳惟中',
+        uni: '國立臺灣海洋大學',
+        dept: '航運管理學系',
+        theme: 'from-[#DCFCE7] via-white to-[#FEF9C3]',
+        accent: 'bg-mint text-white',
+        border: 'border-mint-border'
+      },
+      {
+        posterImg: '1795932230431.jpg',
+        badge: '狂賀',
+        school: '成淵高中',
+        name: '林淵孺',
+        uni: '國立政治大學',
+        dept: '地政學系',
+        theme: 'from-[#DCFCE7] via-white to-[#E0F2FE]',
+        accent: 'bg-mint text-white',
+        border: 'border-mint-border'
+      },
+      {
+        posterImg: '1795932230464.jpg',
+        badge: '狂賀',
+        school: '和平高中',
+        name: '林育磊',
+        uni: '國立中央大學',
+        dept: '數學系',
+        theme: 'from-[#DCFCE7] via-white to-[#FEF3C7]',
+        accent: 'bg-mint text-white',
+        border: 'border-mint-border'
+      }
+    ];
+
+    const marqueeTrack = document.getElementById('marquee-track');
+    if (marqueeTrack) {
+      const renderHonorCard = (item, idx) => `
+        <article class="group relative w-[240px] sm:w-[260px] flex-shrink-0 rounded-[1.8rem] bg-gradient-to-b ${item.theme} border-2 ${item.border} shadow-polaroid hover:-translate-y-2 hover:scale-[1.03] transition-all duration-300 flex flex-col">
+          <!-- 上方紙膠帶裝飾 -->
+          <div class="washi-tape ${idx % 3 === 0 ? '' : idx % 3 === 1 ? 'washi-tape-blue' : 'washi-tape-pink'}"></div>
+
+          <!-- 直接讀取同層根目錄的真實榜單海報（3:4 完整呈現不裁切） -->
+          <img
+            src="${item.posterImg}"
+            alt="狂賀 ${item.school} ${item.name} 錄取 ${item.uni} ${item.dept}"
+            loading="lazy"
+            class="w-full aspect-[3/4] object-cover rounded-[1.65rem]"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+
+          <div class="hidden p-5 aspect-[3/4] flex flex-col justify-between">
+<!-- ... existing code ... -->
+      const singleSetHTML = honorList.map((item, idx) => renderHonorCard(item, idx)).join('');
+      // 10 張一組複製兩組共 20 張，寬螢幕下無縫銜接、永不出現空白
+      marqueeTrack.innerHTML = singleSetHTML + singleSetHTML;
+    }
+<!-- ... existing code ... -->
