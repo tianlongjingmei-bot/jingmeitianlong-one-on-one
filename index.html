@@ -191,7 +191,7 @@
   <header class="sticky top-0 z-50 bg-paper/92 backdrop-blur-md border-b-2 border-charcoal/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-        <!-- 品牌 Logo（已直接綁定同層根目錄的 天龍logo.jpg） -->
+        <!-- 品牌 Logo（已直接綁定同層根目錄的 天龍logo.png） -->
         <a href="#top" class="flex items-center gap-2.5 group flex-shrink-0">
           <img
             src="天龍logo.png"
@@ -835,38 +835,29 @@
       </div>
     </section>
 
-    <!-- ==================== 9. 每週時事・天龍報報專欄（分類篩選 ＋ 水平滑動 ＋ 彈窗閱讀） ==================== -->
+    <!-- ==================== 9. 每週時事・天龍報報專欄（免分類・直接顯示 2 頁 PDF 閱讀書架） ==================== -->
     <section id="news" class="bg-mustard-soft/45 py-16 sm:py-22 border-y-2 border-charcoal/10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
           <div>
             <h2 class="font-cute text-3xl sm:text-5xl font-black text-charcoal mb-2">
               每週時事・天龍報報專欄
             </h2>
             <p class="text-sm sm:text-base text-charcoal-muted">
-              每週精選與學生及大考高度相關的國際時事、升學趨勢與考題解析，輕鬆累積素養力！
+              每週精選 2 篇與學生及大考高度相關的國際時事，點擊下方期刊即可直接翻閱完整 2 頁 PDF！
             </p>
           </div>
 
-          <!-- 分類篩選按鈕 -->
-          <div class="flex flex-wrap items-center gap-2" id="news-filter-bar">
-            <button data-cat="all" class="news-filter-btn px-4 py-2 rounded-full bg-terracotta text-white font-cute font-bold text-xs sm:text-sm shadow-sm transition-all">全部</button>
-            <button data-cat="國際時事" class="news-filter-btn px-4 py-2 rounded-full bg-white text-charcoal border border-charcoal/15 hover:border-terracotta font-cute font-bold text-xs sm:text-sm transition-all">國際時事</button>
-            <button data-cat="升學趨勢" class="news-filter-btn px-4 py-2 rounded-full bg-white text-charcoal border border-charcoal/15 hover:border-terracotta font-cute font-bold text-xs sm:text-sm transition-all">升學趨勢</button>
-            <button data-cat="考題解析" class="news-filter-btn px-4 py-2 rounded-full bg-white text-charcoal border border-charcoal/15 hover:border-terracotta font-cute font-bold text-xs sm:text-sm transition-all">考題解析</button>
+          <!-- 左右捲動控制 -->
+          <div class="flex items-center gap-2 self-end">
+            <button id="news-prev" aria-label="往左滑動" class="w-10 h-10 rounded-full bg-white border-2 border-charcoal/15 hover:border-terracotta hover:text-terracotta font-black flex items-center justify-center transition-colors shadow-sm">←</button>
+            <button id="news-next" aria-label="往右滑動" class="w-10 h-10 rounded-full bg-white border-2 border-charcoal/15 hover:border-terracotta hover:text-terracotta font-black flex items-center justify-center transition-colors shadow-sm">→</button>
           </div>
         </div>
 
-        <!-- 水平滑動專欄卡片容器 -->
-        <div class="relative">
-          <div id="news-slider" class="flex gap-5 overflow-x-auto no-scrollbar pb-4 snap-x snap-mandatory scroll-smooth">
-            <!-- 由下方 JavaScript 動態渲染 -->
-          </div>
-          <!-- 桌機左右捲動控制 -->
-          <div class="flex justify-end gap-2 mt-3">
-            <button id="news-prev" aria-label="往左滑動" class="w-10 h-10 rounded-full bg-white border-2 border-charcoal/15 hover:border-terracotta hover:text-terracotta font-black flex items-center justify-center transition-colors">←</button>
-            <button id="news-next" aria-label="往右滑動" class="w-10 h-10 rounded-full bg-white border-2 border-charcoal/15 hover:border-terracotta hover:text-terracotta font-black flex items-center justify-center transition-colors">→</button>
-          </div>
+        <!-- 水平滑動 PDF 期刊書架 -->
+        <div id="news-slider" class="flex gap-5 overflow-x-auto no-scrollbar pb-4 snap-x snap-mandatory scroll-smooth">
+          <!-- 由下方 JavaScript 動態渲染每週 2 頁 PDF 期刊卡 -->
         </div>
       </div>
     </section>
@@ -990,7 +981,7 @@
     </div>
   </footer>
 
-  <!-- ==================== 通用互動彈窗（LINE / 電話 / 天龍報報全文閱讀） ==================== -->
+  <!-- ==================== 通用互動彈窗（LINE / 電話） ==================== -->
   <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-paper rounded-[2rem] border-2 border-charcoal/15 max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
       <button onclick="closeModal()" aria-label="關閉視窗" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white border border-charcoal/15 hover:bg-terracotta hover:text-white font-bold flex items-center justify-center transition-colors">✕</button>
@@ -1003,13 +994,45 @@
     </div>
   </div>
 
+  <!-- ==================== 天龍報報 2 頁 PDF 專屬閱讀彈窗 ==================== -->
+  <div id="pdf-modal" class="hidden fixed inset-0 z-50 bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-paper rounded-[1.8rem] border-2 border-charcoal/20 max-w-4xl w-full h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- 彈窗頂部工具列 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 bg-white border-b-2 border-charcoal/10">
+        <div class="min-w-0">
+          <div id="pdf-modal-date" class="text-xs font-bold text-terracotta"></div>
+          <h3 id="pdf-modal-title" class="font-cute text-lg sm:text-xl font-black text-charcoal truncate"></h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="pdf-open-new" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-cute font-bold text-xs sm:text-sm transition-colors">
+            ↗ 新分頁看完整 2 頁
+          </a>
+          <a id="pdf-download-btn" href="#" download class="hidden sm:inline-flex px-3.5 py-2 rounded-full bg-mustard-soft hover:bg-mustard text-charcoal border border-mustard font-cute font-bold text-xs sm:text-sm transition-colors">
+            ⬇ 下載 PDF
+          </a>
+          <button onclick="closePdfModal()" aria-label="關閉 PDF 視窗" class="w-9 h-9 rounded-full bg-paper border border-charcoal/15 hover:bg-charcoal hover:text-white font-bold flex items-center justify-center transition-colors">✕</button>
+        </div>
+      </div>
+
+      <!-- PDF 內嵌預覽區（桌機可直接上下捲動翻閱第 1～2 頁） -->
+      <div class="flex-1 bg-[#E9E4DC] relative">
+        <iframe id="pdf-iframe" src="" title="天龍報報 PDF 預覽" class="w-full h-full border-0"></iframe>
+      </div>
+
+      <!-- 手機瀏覽器貼心提示列 -->
+      <div class="px-4 py-2.5 bg-mustard-soft/70 border-t border-charcoal/10 text-center text-xs text-charcoal-muted">
+        📱 若使用手機或 LINE 瀏覽器無法上下滑動第 2 頁，請點上方「<strong>↗ 新分頁看完整 2 頁</strong>」即可順暢閱讀！
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== 互動腳本 ==================== -->
   <script>
     // ==================== 【上線前只要改這裡】聯絡資訊設定 ====================
     const SITE_CONFIG = {
-      lineUrl: 'https://line.me/ti/p/nzyn3LD2FN',       // 請填入官方 LINE 連結，例如：'https://line.me/R/ti/p/@your_line_id'
-      phone: '02-8661-5550',         // 請填入聯絡電話，例如：'02-2936-1234'
-      facebookUrl: 'https://www.facebook.com/Jingmeitianlong/?locale=zh_TW'    // 請填入 FB 粉專連結，例如：'https://www.facebook.com/your_page'
+      lineUrl: 'https://line.me/ti/p/nzyn3LD2FN',
+      phone: '02-8661-5550',
+      facebookUrl: 'https://www.facebook.com/Jingmeitianlong/?locale=zh_TW'
     };
 
     // ==================== 1. 手機選單與 Hero 漂浮視差 ====================
@@ -1182,106 +1205,115 @@
       `;
 
       const singleSetHTML = honorList.map((item, idx) => renderHonorCard(item, idx)).join('');
-      // 10 張一組複製兩組共 20 張，寬螢幕下無縫銜接、永不出現空白
       marqueeTrack.innerHTML = singleSetHTML + singleSetHTML;
     }
 
-    // ==================== 3. 每週時事・天龍報報專欄（支援篩選、水平滑動與全文閱讀） ====================
-    const newsList = [
+    // ==================== 3. 每週時事・天龍報報專欄（免分類・直接放 2 頁 PDF 檔名即可！） ====================
+    // 每週更新只要把 PDF 拖進 GitHub，再在這裡最上方複製新增一組即可
+    const newsPdfList = [
       {
-        id: 1,
         date: '2026 / 11 / 24',
-        category: '國際時事',
-        tagColor: 'bg-slateblue-soft text-slateblue',
-        title: 'AI 浪潮如何改寫全球半導體版圖？學測英文與社會科必看關鍵字',
-        summary: '從先進封裝到能源轉型，帶同學一次看懂國際財經新聞背後的跨科素養考點。',
-        content: [
-          '近年大考閱讀測驗與混合題越來越喜歡結合最新國際科技新聞，本週天龍報報精選全球 AI 算力需求與綠電供應鏈的深度報導。',
-          '老師特別整理了 10 組高頻英文關鍵字（如 supply chain、infrastructure、sustainability）以及自然科能源轉換的延伸考點，讓同學看懂新聞同時也能順手拿分！'
-        ]
+        title: '本週天龍報報（收錄 2 篇時事）',
+        pdfFile: '天龍報報_1124.pdf'
       },
       {
-        id: 2,
         date: '2026 / 11 / 17',
-        category: '升學趨勢',
-        tagColor: 'bg-terracotta-soft text-terracotta',
-        title: '高一選群、高二數 A／數 B 怎麼選？最新大學校系參採重點整理',
-        summary: '自然組與社會組該怎麼考量？透過景美天龍升學講座重點，提早為理想校系鋪路。',
-        content: [
-          '面對 108 課綱分軌，許多高一升高的同學在數 A 與數 B 之間猶豫不決。建議先盤點目標學群（例如商管、資工、醫藥或傳播）的歷年參採科目。',
-          '景美天龍每學期皆會舉辦高一選群、高二選系與高三選填講座，並邀請專業顧問親自分析落點，歡迎同學與家長密切鎖定公告。'
-        ]
+        title: '本週天龍報報（收錄 2 篇時事）',
+        pdfFile: '天龍報報_1117.pdf'
       },
       {
-        id: 3,
         date: '2026 / 11 / 10',
-        category: '考題解析',
-        tagColor: 'bg-mint-soft text-mint',
-        title: '段考前總是寫不完？三大「素養長文題」快速抓重點實戰心法',
-        summary: '不管是國文長文、英文克漏字還是理化實驗題組，學會先看題幹就能省下一半作答時間！',
-        content: [
-          '許多同學反映「題目看得懂，但時間永遠不夠用」。關鍵往往在於從頭逐字精讀，導致後面大題來不及思考。',
-          '在一對一課程中，老師會直接帶著學生演練「先掃描問題關鍵字 → 圈出段落轉折詞 → 核對數據圖表」三步驟，大幅提升答題準確率與速度。'
-        ]
+        title: '本週天龍報報（收錄 2 篇時事）',
+        pdfFile: '天龍報報_1110.pdf'
       },
       {
-        id: 4,
         date: '2026 / 11 / 03',
-        category: '國際時事',
-        tagColor: 'bg-slateblue-soft text-slateblue',
-        title: '極端氣候與全球碳費上路：一次讀懂 108 課綱最愛考的永續議題',
-        summary: '碳關稅是什麼？為什麼地理、公民與英文作文都愛考氣候變遷？',
-        content: [
-          '隨著各國陸續推動碳定價與淨零排放政策，環境永續已成為國高中段考與大考最常出現的命題素材。',
-          '本週天龍報報用白話圖解幫同學釐清碳權、碳足跡與淨零轉型的差異，並附上 3 句英文寫作萬用佳句，考場直接派上用場！'
-        ]
+        title: '本週天龍報報（收錄 2 篇時事）',
+        pdfFile: '天龍報報_1103.pdf'
       }
     ];
 
     const newsSlider = document.getElementById('news-slider');
-    const newsFilterBtns = document.querySelectorAll('.news-filter-btn');
+    if (newsSlider) {
+      const accentBorders = [
+        'border-terracotta-border hover:border-terracotta',
+        'border-slateblue-border hover:border-slateblue',
+        'border-mint-border hover:border-mint',
+        'border-coralpink-border hover:border-coralpink'
+      ];
+      const badgeStyles = [
+        'bg-terracotta-soft text-terracotta',
+        'bg-slateblue-soft text-slateblue',
+        'bg-mint-soft text-mint',
+        'bg-coralpink-soft text-coralpink'
+      ];
 
-    function renderNews(cat = 'all') {
-      if (!newsSlider) return;
-      const filtered = cat === 'all' ? newsList : newsList.filter((n) => n.category === cat);
-      newsSlider.innerHTML = filtered.map((item) => `
-        <article onclick="openNewsModal(${item.id})" class="cursor-pointer snap-start flex-shrink-0 w-[290px] sm:w-[340px] bg-white rounded-3xl p-6 border-2 border-charcoal/10 hover:border-terracotta shadow-sm hover:-translate-y-1 transition-all flex flex-col justify-between">
+      newsSlider.innerHTML = newsPdfList.map((item, idx) => `
+        <article onclick="openPdfModal(${idx})" class="group cursor-pointer snap-start flex-shrink-0 w-[270px] sm:w-[300px] bg-white rounded-[1.8rem] p-5 border-2 ${accentBorders[idx % accentBorders.length]} shadow-sm hover:-translate-y-1.5 hover:shadow-polaroid transition-all flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-3 py-1 rounded-full text-xs font-cute font-black ${item.tagColor}">${item.category}</span>
-              <span class="text-xs font-bold text-charcoal/45">${item.date}</span>
+            <!-- 期刊雙頁 PDF 視覺封面 -->
+            <div class="relative rounded-2xl bg-paper border-2 border-dashed border-charcoal/15 p-5 mb-4 flex flex-col items-center justify-center text-center overflow-hidden group-hover:bg-mustard-soft/50 transition-colors">
+              <div class="flex items-center justify-center gap-1.5 mb-2">
+                <span class="w-10 h-12 rounded-lg bg-white border-2 border-charcoal/20 shadow-sm flex items-center justify-center text-xs font-cute font-black text-terracotta -rotate-6 group-hover:-rotate-12 transition-transform">P.1</span>
+                <span class="w-10 h-12 rounded-lg bg-white border-2 border-charcoal/20 shadow-sm flex items-center justify-center text-xs font-cute font-black text-slateblue rotate-6 group-hover:rotate-12 transition-transform">P.2</span>
+              </div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-cute font-black ${badgeStyles[idx % badgeStyles.length]}">完整 2 頁 PDF</span>
             </div>
-            <h3 class="font-cute text-lg sm:text-xl font-black text-charcoal leading-snug mb-2.5">${item.title}</h3>
-            <p class="text-xs sm:text-sm text-charcoal-muted leading-relaxed mb-4">${item.summary}</p>
+
+            <div class="text-xs font-bold text-charcoal/50 mb-1">${item.date}</div>
+            <h3 class="font-cute text-lg font-black text-charcoal leading-snug mb-3">${item.title}</h3>
           </div>
-          <div class="text-xs sm:text-sm font-cute font-black text-terracotta flex items-center gap-1">
-            點擊閱讀完整報報 <span>→</span>
+
+          <div class="pt-3 border-t border-dashed border-charcoal/15 flex items-center justify-between text-xs sm:text-sm font-cute font-black text-terracotta">
+            <span>點擊開啟閱讀</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </article>
       `).join('');
     }
 
-    newsFilterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        newsFilterBtns.forEach((b) => {
-          b.classList.remove('bg-terracotta', 'text-white', 'shadow-sm');
-          b.classList.add('bg-white', 'text-charcoal', 'border', 'border-charcoal/15');
-        });
-        btn.classList.add('bg-terracotta', 'text-white', 'shadow-sm');
-        btn.classList.remove('bg-white', 'text-charcoal', 'border', 'border-charcoal/15');
-        renderNews(btn.dataset.cat);
-      });
-    });
-
     const newsPrev = document.getElementById('news-prev');
     const newsNext = document.getElementById('news-next');
     if (newsPrev && newsNext && newsSlider) {
-      newsPrev.addEventListener('click', () => newsSlider.scrollBy({ left: -360, behavior: 'smooth' }));
-      newsNext.addEventListener('click', () => newsSlider.scrollBy({ left: 360, behavior: 'smooth' }));
+      newsPrev.addEventListener('click', () => newsSlider.scrollBy({ left: -320, behavior: 'smooth' }));
+      newsNext.addEventListener('click', () => newsSlider.scrollBy({ left: 320, behavior: 'smooth' }));
     }
-    renderNews('all');
 
-    // ==================== 4. FAQ 展開收合 ====================
+    // ==================== 4. PDF 專屬閱讀彈窗控制 ====================
+    const pdfModal = document.getElementById('pdf-modal');
+    const pdfModalDate = document.getElementById('pdf-modal-date');
+    const pdfModalTitle = document.getElementById('pdf-modal-title');
+    const pdfIframe = document.getElementById('pdf-iframe');
+    const pdfOpenNew = document.getElementById('pdf-open-new');
+    const pdfDownloadBtn = document.getElementById('pdf-download-btn');
+
+    function openPdfModal(idx) {
+      const item = newsPdfList[idx];
+      if (!item || !pdfModal) return;
+      const safeUrl = encodeURI(item.pdfFile);
+      pdfModalDate.textContent = `${item.date} ・ 共 2 頁 PDF`;
+      pdfModalTitle.textContent = item.title;
+      pdfIframe.src = `${safeUrl}#view=FitH`;
+      pdfOpenNew.href = safeUrl;
+      pdfDownloadBtn.href = safeUrl;
+      pdfModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePdfModal() {
+      if (!pdfModal) return;
+      pdfModal.classList.add('hidden');
+      pdfIframe.src = '';
+      document.body.style.overflow = '';
+    }
+
+    if (pdfModal) {
+      pdfModal.addEventListener('click', (e) => {
+        if (e.target === pdfModal) closePdfModal();
+      });
+    }
+
+    // ==================== 5. FAQ 展開收合 ====================
     document.querySelectorAll('.faq-item').forEach((item) => {
       const btn = item.querySelector('.faq-trigger');
       const body = item.querySelector('.faq-body');
@@ -1295,7 +1327,7 @@
       }
     });
 
-    // ==================== 5. 通用互動彈窗（LINE / 電話 / 天龍報報全文） ====================
+    // ==================== 6. 通用互動彈窗（LINE / 電話） ====================
     const modal = document.getElementById('custom-modal');
     const modalBadge = document.getElementById('modal-badge');
     const modalTitle = document.getElementById('modal-title');
@@ -1332,16 +1364,6 @@
       document.body.style.overflow = 'hidden';
     }
 
-    function openNewsModal(id) {
-      const article = newsList.find((n) => n.id === id);
-      if (!article || !modal) return;
-      modalBadge.textContent = `${article.category} ・ ${article.date}`;
-      modalTitle.textContent = article.title;
-      modalBody.innerHTML = article.content.map((p) => `<p>${p}</p>`).join('');
-      modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
     function closeModal() {
       if (!modal) return;
       modal.classList.add('hidden');
@@ -1352,10 +1374,14 @@
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
       });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
-      });
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (modal && !modal.classList.contains('hidden')) closeModal();
+        if (pdfModal && !pdfModal.classList.contains('hidden')) closePdfModal();
+      }
+    });
   </script>
 </body>
 </html>
