@@ -944,54 +944,403 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <!-- 左欄：家長常見問題 FAQ -->
           <div class="lg:col-span-7">
-            <h2 class="font-cute text-3xl sm:text-4xl font-black text-charcoal mb-6">
-              家長最常問的問題
-            </h2>
-            <div class="space-y-3.5" id="faq-list">
-              <!-- FAQ 1 -->
-              <div class="faq-item bg-white rounded-3xl border-2 border-charcoal/10 overflow-hidden">
-                <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-cute font-black text-base sm:text-lg text-charcoal">
-                  <span>Q1：景美天龍的一對一真的完全不綁約嗎？</span>
-                  <span class="faq-icon text-terracotta text-xl flex-shrink-0 transition-transform">＋</span>
-                </button>
-                <div class="faq-body hidden px-6 pb-5 text-sm text-charcoal-muted leading-relaxed border-t border-dashed border-charcoal/10 pt-3.5">
-                  是的！我們不強迫預先買斷數十堂課程，無論是段考前想做短期急救衝刺，或是長期的弱科穩紮穩打，都可以依照孩子實際需求彈性安排堂數。
-                </div>
-              </div>
+            
+<style>
+  #faq-list .learning-card {
+    background: #ffffff;
+    border: 1px solid #e7e2dc;
+    border-left: 5px solid var(--accent);
+    border-radius: 22px;
+    padding: 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(60, 45, 30, 0.035);
+  }
 
-              <!-- FAQ 2 -->
-              <div class="faq-item bg-white rounded-3xl border-2 border-charcoal/10 overflow-hidden">
-                <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-cute font-black text-base sm:text-lg text-charcoal">
-                  <span>Q2：上課的老師是大學生家教，還是專業補習班老師？</span>
-                  <span class="faq-icon text-terracotta text-xl flex-shrink-0 transition-transform">＋</span>
-                </button>
-                <div class="faq-body hidden px-6 pb-5 text-sm text-charcoal-muted leading-relaxed border-t border-dashed border-charcoal/10 pt-3.5">
-                  全數由景美天龍專業上台老師親授！老師長期深耕國高中課程與 108 課綱命題趨勢，並搭配獨家自編講義授課，品質穩定不流動。
-                </div>
-              </div>
+  #faq-list .learning-card:nth-child(3n+1) {
+    --accent: #c77b53;
+    --soft: #fbe9db;
+  }
 
-              <!-- FAQ 3 -->
-              <div class="faq-item bg-white rounded-3xl border-2 border-charcoal/10 overflow-hidden">
-                <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-cute font-black text-base sm:text-lg text-charcoal">
-                  <span>Q3：一對一是真正 1 位老師教 1 位學生嗎？</span>
-                  <span class="faq-icon text-terracotta text-xl flex-shrink-0 transition-transform">＋</span>
-                </button>
-                <div class="faq-body hidden px-6 pb-5 text-sm text-charcoal-muted leading-relaxed border-t border-dashed border-charcoal/10 pt-3.5">
-                  完全是 100% 獨立一對一！絕非坊間名為個別指導、實際上卻是 1 對 3 輪流看題的模式，整堂課的每一分鐘都專注在您孩子的學習上。
-                </div>
-              </div>
+  #faq-list .learning-card:nth-child(3n+2) {
+    --accent: #718d68;
+    --soft: #e8efdf;
+  }
 
-              <!-- FAQ 4 -->
-              <div class="faq-item bg-white rounded-3xl border-2 border-charcoal/10 overflow-hidden">
-                <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-cute font-black text-base sm:text-lg text-charcoal">
-                  <span>Q4：下課後有地方可以繼續複習或寫作業嗎？</span>
-                  <span class="faq-icon text-terracotta text-xl flex-shrink-0 transition-transform">＋</span>
-                </button>
-                <div class="faq-body hidden px-6 pb-5 text-sm text-charcoal-muted leading-relaxed border-t border-dashed border-charcoal/10 pt-3.5">
-                  有的！我們提供安靜單純的國高中專屬自習教室與補課專區，平時也都有駐班輔導老師可以隨時發問，還有每日歡樂吧幫孩子補充體力。
-                </div>
-              </div>
-            </div>
+  #faq-list .learning-card:nth-child(3n+3) {
+    --accent: #6688ab;
+    --soft: #e2edf8;
+  }
+
+  #faq-list .learning-number {
+    background: var(--soft);
+    color: var(--accent);
+    border-radius: 12px;
+    min-width: 46px;
+    padding: 10px;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  #faq-list .learning-category {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  #faq-list .learning-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eee9e3;
+  }
+
+  #faq-list .learning-question {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.8;
+    color: #392f2b;
+  }
+
+  #faq-list .learning-answer {
+    display: block;
+    font-size: 15px;
+    line-height: 1.95;
+    color: #625a54;
+    padding-top: 18px;
+  }
+
+  #faq-list .learning-answer p {
+    margin: 0 0 15px;
+  }
+
+  #faq-list .learning-answer p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 640px) {
+    #faq-list .learning-card {
+      padding: 18px;
+      border-radius: 18px;
+    }
+
+    #faq-list .learning-question {
+      font-size: 16px;
+    }
+
+    #faq-list .learning-answer {
+      font-size: 14px;
+    }
+  }
+</style>
+
+<p class="text-terracotta text-xs font-bold tracking-widest mb-4">
+  LEARNING JOURNEY / 學習指南
+</p>
+
+<h2 class="font-cute text-3xl sm:text-4xl font-black text-charcoal mb-4 leading-relaxed">
+  每一種程度，<br>
+  都有適合自己的學習方式。
+</h2>
+
+<p class="text-base text-charcoal-muted leading-relaxed mb-5">
+  關於學習、成績與升學，你想知道的，我們都在這裡回答。
+</p>
+
+<div style="background:#fbe9db; color:#985132; padding:16px 20px; border-radius:14px; font-size:14px; font-weight:700; line-height:1.8; margin-bottom:28px;">
+  景美天龍｜台北市文山區國高中一對一客製化教學
+</div>
+
+<div id="faq-list">
+
+  <!-- FAQ 01 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">01</span>
+      <div>
+        <p class="learning-category">學習成效 / LEARNING EFFECTIVENESS</p>
+        <h3 class="learning-question">
+          孩子有補習，成績卻沒有明顯進步，是不是應該改成一對一教學？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>補習時間長，不一定代表學習效果好。有些學生在團體班中跟不上授課速度，有些學生則因為已經熟悉課程內容，無法獲得更進階的學習刺激。</p>
+      <p>景美天龍一對一教學以學生個人的學習狀況為出發點，針對國文、英文、數學、自然及社會等學科，依照學生的理解程度、學習習慣及考試目標調整教學內容。讓補習不只是增加學習時間，而是更有方向地解決問題。</p>
+    </div>
+  </article>
+
+  <!-- FAQ 02 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">02</span>
+      <div>
+        <p class="learning-category">全科教學 / ALL SUBJECTS</p>
+        <h3 class="learning-question">
+          台北市文山區、景美及新店地區，哪裡有國高中全科一對一教學？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>景美天龍位於台北市文山區樟新街9號1樓，提供國中一年級至高中三年級的一對一客製化課程諮詢。</p>
+      <p>服務的學習需求包括國中國文、英文、數學、自然、理化、社會，以及高中國文、英文、數學A、數學B、物理、化學、生物、地球科學、歷史、地理與公民等科目。</p>
+      <p>對於居住在景美、木柵、文山區、新店、寶橋及七張周邊的家庭，景美天龍提供不同於傳統團體班的個別化學習選擇。</p>
+    </div>
+  </article>
+
+  <!-- FAQ 03 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">03</span>
+      <div>
+        <p class="learning-category">數學個別指導 / MATHEMATICS</p>
+        <h3 class="learning-question">
+          孩子數學成績一直不理想，一對一數學教學會比較適合嗎？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>數學學習困難可能來自基礎觀念不足、計算錯誤、無法理解題意，或是缺乏跨章節的整合能力。</p>
+      <p>景美天龍一對一數學教學可依照國中數學、高中數學、數學A、數學B等不同階段的課程需求，從學生不熟悉的觀念開始，搭配基礎練習、段考題型、錯題分析與進階解題訓練。</p>
+      <p>不論是國中數學跟不上、高一數學適應困難、高二數學觀念不熟悉，或是高三準備學測數學，都可以依個人程度規劃學習方向。</p>
+    </div>
+  </article>
+
+  <!-- FAQ 04 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">04</span>
+      <div>
+        <p class="learning-category">英文能力培養 / ENGLISH</p>
+        <h3 class="learning-question">
+          英文單字背不起來、文法不熟、閱讀測驗常常錯，該怎麼加強？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>英文成績的提升，需要同時理解單字、文法、句型及文章閱讀，而不是只依靠大量背誦。</p>
+      <p>景美天龍一對一英文教學可依照學生程度安排國中英文文法、單字、閱讀理解、高中英文長篇閱讀、克漏字、翻譯及英文寫作等學習內容。</p>
+      <p>無論是準備國中會考英文、高中段考、學測英文，或希望加強英文基礎，都可以針對個人的學習弱點進行課程規劃。</p>
+    </div>
+  </article>
+
+  <!-- FAQ 05 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">05</span>
+      <div>
+        <p class="learning-category">自然科學 / SCIENCE</p>
+        <h3 class="learning-question">
+          國中自然理化、高中物理與化學太難，有專門的一對一教學嗎？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>自然科不只是記憶公式，更需要理解科學原理、實驗概念及題目之間的關聯。</p>
+      <p>景美天龍可針對國中自然、生物、理化、地球科學，以及高中物理、化學、生物、地球科學等學科需求，安排個別化學習內容。</p>
+      <p>透過觀念理解、圖表分析、公式應用、計算練習及題型整理，協助學生改善自然科學習困難，並依照段考、會考、學測或分科測驗的目標進行複習。</p>
+    </div>
+  </article>
+
+  <!-- FAQ 06 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">06</span>
+      <div>
+        <p class="learning-category">國文與社會 / LANGUAGE & SOCIAL STUDIES</p>
+        <h3 class="learning-question">
+          國文與社會科也需要補習嗎？可以選擇一對一教學嗎？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>國文及社會科並不只是背誦科目，也需要閱讀理解、資料判讀、知識整理及邏輯分析能力。</p>
+      <p>國文課程可針對閱讀測驗、文言文、古文理解、國學常識及寫作等需求進行加強；社會科則可依照歷史、地理、公民等不同學科，安排重點觀念整理、圖表判讀及素養題型練習。</p>
+      <p>如果學生在國中會考、高中段考、學測或分科測驗中有特定科目的加強需求，也歡迎向景美天龍諮詢一對一課程。</p>
+    </div>
+  </article>
+
+  <!-- FAQ 07 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">07</span>
+      <div>
+        <p class="learning-category">高程度與進階學習 / ADVANCED LEARNING</p>
+        <h3 class="learning-question">
+          孩子已經是班上前幾名，還有必要參加一對一教學嗎？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>一對一教學不只是補救教學，更可以成為高程度學生突破學習瓶頸的方式。</p>
+      <p>對於成績優秀、校排前段、希望挑戰高難度題型或超前學習的學生，課程可以減少已經熟悉的內容，將更多學習時間投入進階觀念、跨章節整合、解題效率及高層次思考。</p>
+      <p>無論是國中生以建國中學、北一女中、師大附中等理想高中為目標，或高中生希望爭取繁星推薦、挑戰頂尖大學及理想科系，都可以依照個人能力與目標討論進階學習計畫。</p>
+    </div>
+  </article>
+
+  <!-- FAQ 08 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">08</span>
+      <div>
+        <p class="learning-category">升高中與先修 / TRANSITION</p>
+        <h3 class="learning-question">
+          國中升高中、高一課程突然變難，可以提前準備嗎？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>國中與高中之間的學習落差，尤其容易出現在英文、數學及自然科。高中課程不僅內容增加，題目也更加重視理解、推理與整合能力。</p>
+      <p>景美天龍一對一教學可針對國三升高一、高一新生、高二選組及高三升學等不同學習階段，安排銜接課程、先修課程、學科複習或進階學習。</p>
+      <p>透過提前熟悉高中課程與學習方式，協助學生建立適合自己的讀書節奏，減少升學階段的適應困難。</p>
+    </div>
+  </article>
+
+  <!-- FAQ 09 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">09</span>
+      <div>
+        <p class="learning-category">景美女中與繁星升學 / SCHOOL PERFORMANCE</p>
+        <h3 class="learning-question">
+          景美女中學生想提升段考成績、校排及繁星排名，有適合的補習方式嗎？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>景美天龍鄰近景美女中，距離學校步行約3分鐘，是景美女中學生可以考慮的課後學習選擇。</p>
+      <p>除了景美女中相關團體課程，一對一教學也可以依照學生的校內進度、教材版本、段考範圍及個人程度安排學習內容。</p>
+      <p>無論是高一英文數學、高二數學與自然科、高三學測複習，或希望提升校內成績、維持校排及準備繁星推薦，都可以依照學生的需求討論適合的課程。</p>
+    </div>
+  </article>
+
+  <!-- FAQ 10 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">10</span>
+      <div>
+        <p class="learning-category">高中職個別指導 / SENIOR HIGH SCHOOL</p>
+        <h3 class="learning-question">
+          萬芳高中、景文高中、新店高中及木柵高工的學生，可以依照自己的學校進度上課嗎？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>不同高中與高職的教學進度、教材版本、段考內容及升學方向有所差異，一對一教學的特色，就是能夠依照學生的實際學習需求調整課程。</p>
+      <p>景美天龍歡迎萬芳高中、景文高中、新店高中、木柵高工及周邊高中職學生，針對學校課程、弱科加強及升學目標進行個別指導課程諮詢。</p>
+      <p>學生可以提供目前的課本、學校講義、考卷及希望改善的學科，作為討論課程內容的參考。</p>
+    </div>
+  </article>
+
+  <!-- FAQ 11 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">11</span>
+      <div>
+        <p class="learning-category">國中段考與會考 / JUNIOR HIGH SCHOOL</p>
+        <h3 class="learning-question">
+          實踐國中、景美國中、木柵國中的學生，如何規劃段考與會考複習？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>國中三年的學習具有連續性。國一需要建立基礎，國二面對課程難度提升，國三則需要同時兼顧學校進度與會考總複習。</p>
+      <p>景美天龍提供實踐國中、景美國中、木柵國中及周邊國中學生個別化課程諮詢，依照學校段考範圍及學生程度，安排國文、英文、數學、自然與社會科的學習計畫。</p>
+      <p>無論是希望改善單科成績、維持班排名，還是以國中教育會考5A、理想高中為目標，都可以依照不同需求調整課程方向。</p>
+    </div>
+  </article>
+
+  <!-- FAQ 12 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">12</span>
+      <div>
+        <p class="learning-category">會考・學測・分科 / EXAM PREPARATION</p>
+        <h3 class="learning-question">
+          準備會考、學測、分科測驗，可以只補自己需要加強的科目嗎？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>可以。一對一教學不必所有科目都採用相同的學習方式，而是可以依照學生的升學目標，選擇需要加強的學科。</p>
+      <p>例如國三學生針對會考數學、英文及自然科進行加強；高三學生依照目標校系，選擇學測國文、英文、數學A、數學B、自然或社會科；準備分科測驗的學生，則可以依考試採計科目安排相關課程。</p>
+      <p>將有限的學習時間運用在真正需要加強的科目，是個人化學習的重要價值。</p>
+    </div>
+  </article>
+
+  <!-- FAQ 13 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">13</span>
+      <div>
+        <p class="learning-category">家教與補習班比較 / TUTORING OPTIONS</p>
+        <h3 class="learning-question">
+          一對一家教、到府家教與補習班個別指導，家長應該如何選擇？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>選擇一對一教學時，除了考慮費用，也應該了解課程內容、教學環境、上課時間、學習目標，以及學生是否能適應教學方式。</p>
+      <p>到府家教具有地點上的便利性，而補習班的一對一教學則提供固定的學習場所及課程諮詢窗口。</p>
+      <p>如果家長正在比較文山區家教、景美家教、新店家教、一對一補習班或國高中個別指導課程，歡迎先與景美天龍討論孩子目前的學習需求，再選擇適合的方式。</p>
+    </div>
+  </article>
+
+  <!-- FAQ 14 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">14</span>
+      <div>
+        <p class="learning-category">地區與交通資訊 / LOCATION</p>
+        <h3 class="learning-question">
+          住在新店寶橋、七張捷運站、景美捷運站或木柵附近，如何前往景美天龍？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>景美天龍位於台北市文山區樟新街9號1樓，鄰近景美女中及周邊消防局一帶。</p>
+      <p>對於居住在景美、木柵、實踐國中周邊、新店寶橋及七張地區的學生，可依照日常通勤路線規劃課後前往景美天龍的交通方式。</p>
+      <p>搭乘台北捷運綠線（松山新店線）的學生，也可以利用景美捷運站或七張捷運站搭配公車等交通方式前往，實際路線及所需時間視出發位置而定。</p>
+      <p><strong>地址：</strong>台北市文山區樟新街9號1樓</p>
+      <p><strong>電話：</strong><a href="tel:0286615550">(02) 8661-5550</a></p>
+    </div>
+  </article>
+
+  <!-- FAQ 15 -->
+  <article class="learning-card">
+    <div class="learning-header">
+      <span class="learning-number">15</span>
+      <div>
+        <p class="learning-category">報名與課程諮詢 / ENROLLMENT</p>
+        <h3 class="learning-question">
+          如何開始景美天龍一對一課程？費用與上課時間如何安排？
+        </h3>
+      </div>
+    </div>
+    <div class="learning-answer">
+      <p>家長及學生可以先透過景美天龍官方LINE或電話聯繫，提供目前就讀的學校、年級、希望加強的科目、學習狀況及可配合的上課時間。</p>
+      <p>不論是短期段考加強、長期學科培養、弱科補救、超前學習，或會考、學測與分科測驗準備，都可以進一步討論課程安排。</p>
+      <p>一對一教學費用會依照年級、科目、課程需求及上課時數有所不同，實際收費與課程時間以諮詢結果為準。</p>
+    </div>
+  </article>
+
+</div>
+
+<div style="background:#f4eee4; padding:28px 22px; border-radius:20px; margin-top:28px; text-align:center;">
+  <p style="font-size:18px; font-weight:700; line-height:1.9; color:#493e35;">
+    景美天龍相信，<br>
+    學習不應該只有一種標準答案。
+  </p>
+  <p style="font-size:15px; line-height:1.9; color:#75665a; margin-top:12px;">
+    找到適合自己的方法，<br>
+    才能讓每一份努力更有方向。
+  </p>
+</div>
+
           </div>
 
           <!-- 右欄：聯絡資訊卡片（僅保留指定地址與官方 LINE QR Code，無表單） -->
